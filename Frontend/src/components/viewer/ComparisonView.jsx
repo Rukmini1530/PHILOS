@@ -52,7 +52,7 @@ const ComparisonView = ({
       minLevel: 0,
       maxLevel: maxLevel,
       getTileUrl: function (level, x, y) {
-        const token = localStorage.getItem("astropixel_token");
+        const token = localStorage.getItem("philos_token");
         const base = `${API_BASE_URL}/api/tiles/${ds.id}/${level}/${x}/${y}.png?v=${cacheBust}`;
         return token ? `${base}&token=${token}` : base;
       },

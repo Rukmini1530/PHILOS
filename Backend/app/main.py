@@ -1,5 +1,5 @@
 """
-Main FastAPI application for NASA Gigapixel Explorer
+Main FastAPI application for PHILOS Planetary Imagery Platform
 """
 
 from fastapi import FastAPI, Request
@@ -44,7 +44,7 @@ async def lifespan(app: FastAPI):
     Application lifespan events
     """
     # Startup
-    logger.info("Starting NASA Gigapixel Explorer API...")
+    logger.info("Starting PHILOS Planetary Imagery API...")
     
     logger.info("Cloud storage enabled: %s", settings.USE_S3)
 
@@ -75,13 +75,13 @@ async def lifespan(app: FastAPI):
     yield
 
     # Shutdown
-    logger.info("Shutting down NASA Gigapixel Explorer API...")
+    logger.info("Shutting down PHILOS Planetary Imagery API...")
 
 
 # Create FastAPI application
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Backend API for exploring NASA's gigapixel imagery with advanced features",
+    description="Backend API for the PHILOS Planetary Imagery Platform — public planetary imagery exploration, annotation, and analysis",
     version=settings.APP_VERSION,
     lifespan=lifespan,
     docs_url="/docs",

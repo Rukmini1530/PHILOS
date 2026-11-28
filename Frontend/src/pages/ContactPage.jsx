@@ -66,22 +66,22 @@ const ContactPage = () => {
                   </p>
                   <p className="text-zinc-400 mb-6">
                     Full-stack developer passionate about space exploration and
-                    building tools that make complex data accessible. AstroPixel
-                    is a hackathon project combining my love for astronomy and
+                    building tools that make complex data accessible. PHILOS
+                    is a planetary imagery platform combining my love for astronomy and
                     software development.
                   </p>
 
-                  {/* Social Links */}
+                  {/* Social Links — replace with PHILOS destinations when available */}
                   <div className="flex flex-wrap justify-center md:justify-start gap-3">
                     <a
-                      href="mailto:jayantpotdar2006@gmail.com"
+                      href="mailto:contact@philos.app"
                       className="glass-panel glass-panel-hover px-4 py-2 inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
                     >
                       <Mail size={18} />
                       <span className="text-sm">Email</span>
                     </a>
-                    <a
-                      href="https://github.com/Jayant-1"
+                    {/* <a
+                      href="https://github.com/PHILOS/PHILOS"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="glass-panel glass-panel-hover px-4 py-2 inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
@@ -90,7 +90,7 @@ const ContactPage = () => {
                       <span className="text-sm">GitHub</span>
                     </a>
                     <a
-                      href="https://www.linkedin.com/in/jayant-potdar-880a461b8/"
+                      href="https://linkedin.com/company/philos"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="glass-panel glass-panel-hover px-4 py-2 inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
@@ -99,14 +99,14 @@ const ContactPage = () => {
                       <span className="text-sm">LinkedIn</span>
                     </a>
                     <a
-                      href="http://jayant-1.vercel.app/"
+                      href="https://philos.app"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="glass-panel glass-panel-hover px-4 py-2 inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
                     >
                       <Globe size={18} />
-                      <span className="text-sm">Portfolio</span>
-                    </a>
+                      <span className="text-sm">Website</span>
+                    </a> */}
                   </div>
                 </div>
               </div>
@@ -119,7 +119,7 @@ const ContactPage = () => {
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <motion.a
-                href="mailto:jayantpotdar2006@gmail.com"
+                href="mailto:contact@philos.app"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -129,13 +129,11 @@ const ContactPage = () => {
                   <Mail className="text-nebula-purple" size={28} />
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2">Email</h3>
-                <p className="text-zinc-400 text-sm">
-                  jayantpotdar2006@gmail.com
-                </p>
+                <p className="text-zinc-400 text-sm">contact@philos.app</p>
               </motion.a>
 
               <motion.a
-                href="https://github.com/Jayant-1/AstroPixel/issues"
+                href="https://github.com/PHILOS/PHILOS/issues"
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 20 }}
@@ -154,7 +152,7 @@ const ContactPage = () => {
               </motion.a>
 
               <motion.a
-                href="https://github.com/Jayant-1/AstroPixel"
+                href="https://github.com/PHILOS/PHILOS"
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 20 }}
@@ -195,7 +193,7 @@ const ContactPage = () => {
                 I'd love to hear from you.
               </p>
               <a
-                href="mailto:jayantpotdar2006@gmail.com?subject=AstroPixel Inquiry"
+                href="mailto:contact@philos.app?subject=PHILOS Inquiry"
                 className="gradient-button px-8 py-4 rounded-xl text-white font-semibold inline-flex items-center gap-2"
               >
                 <Mail size={20} />

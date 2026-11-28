@@ -22,11 +22,16 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/docs" element={<DocsPage />} />
+
+        {/* Public dashboard and viewer (demo datasets accessible without auth) */}
+        <Route path="/dashboard" element={<Home />} />
+        <Route path="/viewer/:datasetId" element={<Viewer />} />
 
         {/* Authenticated application routes */}
         <Route element={<Layout />}>
-          <Route path="/dashboard" element={<Home />} />
-          <Route path="viewer/:datasetId" element={<Viewer />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<Navigate to="/404" replace />} />
         </Route>

@@ -18,6 +18,7 @@ import SettingsModal from "../components/viewer/SettingsModal";
 import ViewerCanvas from "../components/viewer/ViewerCanvas";
 import ViewerInfo from "../components/viewer/ViewerInfo";
 import { useApp } from "../context/AppContext";
+import api from "../services/api";
 import { cn } from "../utils/helpers";
 
 const Viewer = () => {
@@ -42,6 +43,8 @@ const Viewer = () => {
   });
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [headerCollapsed, setHeaderCollapsed] = useState(false);
+  const [loadingDataset, setLoadingDataset] = useState(false);
+  const [datasetError, setDatasetError] = useState(null);
 
   // Comparison view state - shared between sidebar and main canvas
   const [comparisonMode, setComparisonMode] = useState("sideBySide");
@@ -60,31 +63,64 @@ const Viewer = () => {
     }
   }, [datasetId, selectedDataset, setSelectedDataset]);
 
+  // Load dataset independently - supports public demo datasets without auth
   useEffect(() => {
-    // Wait for datasets to load before checking
-    if (loading) return;
+    let cancelled = false;
 
-    // Find and set the dataset - handle both string and number IDs
-    const dataset = datasets.find((d) => {
-      // Try both strict match and type-converted match
-      return (
-        d.id === datasetId ||
-        d.id === Number(datasetId) ||
-        String(d.id) === datasetId
-      );
-    });
+    const loadDataset = async () => {
+      if (loading) return; // Wait for initial AppContext load
 
-    if (dataset) {
-      setSelectedDataset(dataset);
-    } else if (datasets.length > 0) {
-      // Only redirect to 404 if datasets are loaded and dataset not found
-      console.error(
-        `Dataset not found: ${datasetId}. Available IDs:`,
-        datasets.map((d) => d.id)
-      );
-      navigate("/404");
+      setLoadingDataset(true);
+      setDatasetError(null);
+
+      try {
+        // Try to find in already loaded datasets first
+        const cachedDataset = datasets.find((d) => {
+          return (
+            d.id === datasetId ||
+            d.id === Number(datasetId) ||
+            String(d.id) === datasetId
+          );
+        });
+
+        if (cachedDataset) {
+          if (!cancelled) {
+            setSelectedDataset(cachedDataset);
+            setLoadingDataset(false);
+          }
+          return;
+        }
+
+        // Not in cache - fetch from API (works for demo datasets without auth)
+        console.log("🔄 Fetching dataset from API:", datasetId);
+        const dataset = await api.fetchPublicDataset(datasetId);
+
+        if (!cancelled) {
+          setSelectedDataset(dataset);
+          setLoadingDataset(false);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        console.error("Failed to load dataset:", err);
+        setDatasetError(err.message || "Failed to load dataset");
+        setLoadingDataset(false);
+      }
+    };
+
+    loadDataset();
+    return () => { cancelled = true; };
+  }, [datasetId, navigate, datasets, loading, setSelectedDataset]);
+
+  // Clear selectedDataset immediately when datasetId changes to prevent overlap
+  useEffect(() => {
+    // If the URL datasetId doesn't match the current selectedDataset, clear it
+    if (selectedDataset && String(selectedDataset.id) !== String(datasetId)) {
+      console.log("🔄 Dataset ID changed, clearing old dataset");
+      setSelectedDataset(null);
+      // Also clear second dataset in compare mode to prevent tiles from showing
+      setSecondDataset(null);
     }
-  }, [datasetId, datasets, setSelectedDataset, navigate, loading]);
+  }, [datasetId, selectedDataset, setSelectedDataset]);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -151,6 +187,33 @@ const Viewer = () => {
       }
     }
   }, [viewMode, selectedDataset, datasets, secondDataset]);
+
+  // Show loading state while dataset is being fetched
+  if (loadingDataset) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-gray-950">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-400">Loading dataset...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state if dataset failed to load
+  if (datasetError) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-gray-950">
+        <div className="text-center">
+          <p className="text-red-400 mb-4">Failed to load dataset</p>
+          <p className="text-gray-400">{datasetError}</p>
+          <Button variant="ghost" onClick={() => navigate("/dashboard")} className="mt-4">
+            Back to Dashboard
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   // CRITICAL: Check if selectedDataset matches URL datasetId
   // This prevents rendering ViewerCanvas with wrong dataset (causes image overlap)

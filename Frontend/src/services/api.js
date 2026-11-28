@@ -1,9 +1,7 @@
 import axios from "axios";
 
-// Remove trailing slash from API base URL to prevent double slashes
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
-).replace(/\/+$/, "");
+// Use relative URL so Vite proxy handles the forwarding to backend
+const API_BASE_URL = "";
 
 // Create axios instance with default config
 const apiClient = axios.create({
@@ -17,7 +15,7 @@ const apiClient = axios.create({
 // Request interceptor for adding auth token
 apiClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("astropixel_token");
+    const token = localStorage.getItem("philos_token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -39,8 +37,8 @@ apiClient.interceptors.response.use(
         case 403:
           // Handle unauthorized/forbidden - clear auth and redirect to login
           console.error("Authentication required - redirecting to login");
-          localStorage.removeItem("astropixel_token");
-          localStorage.removeItem("astropixel_user");
+          localStorage.removeItem("philos_token");
+          localStorage.removeItem("philos_user");
 
           // Only redirect if not already on login/signup page
           const currentPath = window.location.pathname;
@@ -82,6 +80,12 @@ const api = {
   },
 
   async fetchDataset(id) {
+    const response = await apiClient.get(`/api/datasets/${id}`);
+    return response.data;
+  },
+
+  // Fetch dataset for public viewing (works without auth for demo datasets)
+  async fetchPublicDataset(id) {
     const response = await apiClient.get(`/api/datasets/${id}`);
     return response.data;
   },

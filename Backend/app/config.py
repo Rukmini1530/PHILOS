@@ -1,5 +1,5 @@
 """
-Configuration management for NASA Gigapixel Explorer API
+Configuration management for PHILOS Planetary Imagery API
 """
 
 from pydantic_settings import BaseSettings
@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     """Application settings"""
 
     # Application
-    APP_NAME: str = "NASA Gigapixel Explorer API"
+    APP_NAME: str = "PHILOS Planetary Imagery API"
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = False  # Set to False for production
     LOG_LEVEL: str = "INFO"

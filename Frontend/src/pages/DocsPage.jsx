@@ -133,7 +133,7 @@ const DocsPage = () => {
                 </h1>
               </div>
               <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-                Everything you need to know to get started with AstroPixel
+                Everything you need to know to get started with PHILOS
               </p>
             </motion.div>
           </div>
@@ -281,7 +281,7 @@ const DocsPage = () => {
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
-                  href="https://github.com/Jayant-1/AstroPixel/issues"
+                  href="https://github.com/PHILOS/PHILOS/issues"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="glass-panel glass-panel-hover px-6 py-3 text-white font-medium"

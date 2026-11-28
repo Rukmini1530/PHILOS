@@ -44,7 +44,7 @@ const Hero = () => {
           variants={itemVariants}
           className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6"
         >
-          <span className="gradient-text">AstroPixel</span>
+          <span className="gradient-text">PHILOS</span>
         </motion.h1>
 
         {/* Subheading */}
@@ -80,16 +80,16 @@ const Hero = () => {
             Find Space Dataset
           </a>
 
-          {/* GitHub CTA */}
-          <a
-            href="https://github.com/Jayant-1/AstroPixel"
+          {/* GitHub CTA — replace with PHILOS repository URL when available */}
+          {/* <a
+            href="https://github.com/PHILOS/PHILOS"
             target="_blank"
             rel="noopener noreferrer"
             className="glass-panel glass-panel-hover px-6 py-4 text-white font-medium inline-flex items-center gap-2 hover:scale-105 transition-all duration-300"
           >
             <Github size={20} />
             View on GitHub
-          </a>
+          </a> */}
         </motion.div>
 
         {/* Info Banner */}

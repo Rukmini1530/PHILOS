@@ -47,7 +47,7 @@ const Docs = () => {
             </h2>
           </div>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-            Quick guide to get you started with AstroPixel
+            Quick guide to get you started with PHILOS
           </p>
         </motion.div>
 

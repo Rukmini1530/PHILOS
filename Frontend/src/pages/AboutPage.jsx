@@ -33,7 +33,7 @@ const AboutPage = () => {
               transition={{ duration: 0.6 }}
             >
               <h1 className="text-4xl md:text-5xl font-extrabold mb-6">
-                <span className="gradient-text">About AstroPixel</span>
+                <span className="gradient-text">About PHILOS</span>
               </h1>
               <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
                 A platform built for exploring the cosmos, one pixel at a time
@@ -78,7 +78,7 @@ const AboutPage = () => {
                   The Project
                 </h3>
                 <p className="text-zinc-400">
-                  AstroPixel is a hackathon project enabling seamless
+                  PHILOS is a planetary imagery platform enabling seamless
                   exploration of high-resolution space imagery with powerful
                   annotation tools.
                 </p>
@@ -98,8 +98,8 @@ const AboutPage = () => {
                   Open Source
                 </h3>
                 <p className="text-zinc-400">
-                  AstroPixel is fully open source. Contribute, suggest features,
-                  or fork it for your own astronomical research.
+                  PHILOS is fully open source. Contribute, suggest features,
+                  or fork it for your own planetary research.
                 </p>
               </motion.div>
             </div>
@@ -116,7 +116,7 @@ const AboutPage = () => {
               className="glass-panel p-8"
             >
               <h2 className="text-2xl font-bold text-white mb-6 text-center">
-                What You Can Do with AstroPixel
+                What You Can Do with PHILOS
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex items-start gap-4">
@@ -209,14 +209,14 @@ const AboutPage = () => {
             >
               <Github className="w-12 h-12 text-white mx-auto mb-4" />
               <h2 className="text-2xl font-bold text-white mb-4">
-                Contribute to AstroPixel
+                Contribute to PHILOS
               </h2>
               <p className="text-zinc-400 mb-6 max-w-xl mx-auto">
-                AstroPixel is open source and we welcome contributions! Check
+                PHILOS is open source and we welcome contributions! Check
                 out the repository, report issues, or submit pull requests.
               </p>
               <a
-                href="https://github.com/Jayant-1/AstroPixel"
+                href="https://github.com/PHILOS/PHILOS"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gradient-button px-8 py-4 rounded-xl text-white font-semibold inline-flex items-center gap-2"

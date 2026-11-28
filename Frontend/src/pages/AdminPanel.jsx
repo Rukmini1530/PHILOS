@@ -101,8 +101,8 @@ const AdminPanel = () => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("astropixel_token");
-    localStorage.removeItem("astropixel_user");
+    localStorage.removeItem("philos_token");
+    localStorage.removeItem("philos_user");
     window.location.href = "/login";
   };
 
@@ -114,8 +114,8 @@ const AdminPanel = () => {
           <h1 className="text-2xl font-bold text-white">Admin Panel</h1>
           <button
             onClick={() => {
-              localStorage.removeItem("astropixel_token");
-              localStorage.removeItem("astropixel_user");
+              localStorage.removeItem("philos_token");
+              localStorage.removeItem("philos_user");
               window.location.href = "/login";
             }}
             className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
