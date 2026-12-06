@@ -26,24 +26,24 @@
     --radius: 0.5rem;
 
     /* AstroPixel Space Theme Colors */
-    --astro-nebula-purple: #7c3aed;
-    --astro-nebula-pink: #ec4899;
-    --astro-cosmic-blue: #3b82f6;
-    --astro-starlight: #fbbf24;
-    --astro-void-black: #030712;
-    --astro-deep-space: #0f172a;
+    --philos-nebula-purple: #7c3aed;
+    --philos-nebula-pink: #ec4899;
+    --philos-cosmic-blue: #3b82f6;
+    --philos-starlight: #fbbf24;
+    --philos-void-black: #030712;
+    --philos-deep-space: #0f172a;
 
     /* Celestial Accent Colors */
-    --astro-supernova: #f97316;
-    --astro-aurora-green: #22c55e;
-    --astro-plasma-cyan: #06b6d4;
-    --astro-red-giant: #ef4444;
-    --astro-white-dwarf: #f8fafc;
+    --philos-supernova: #f97316;
+    --philos-aurora-green: #22c55e;
+    --philos-plasma-cyan: #06b6d4;
+    --philos-red-giant: #ef4444;
+    --philos-white-dwarf: #f8fafc;
 
     /* UI Elements */
-    --astro-panel-glass: rgba(15, 23, 42, 0.85);
-    --astro-border-glow: rgba(124, 58, 237, 0.3);
-    --astro-highlight: #a78bfa;
+    --philos-panel-glass: rgba(15, 23, 42, 0.85);
+    --philos-border-glow: rgba(124, 58, 237, 0.3);
+    --philos-highlight: #a78bfa;
   }
 }
 

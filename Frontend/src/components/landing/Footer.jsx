@@ -23,7 +23,7 @@ const Footer = () => {
                   <span className="text-white text-xl">✦</span>
                 </div>
                 <span className="text-2xl font-bold gradient-text">
-                  AstroPixel
+                  PHILOS
                 </span>
               </Link>
               <p className="text-zinc-400">
@@ -47,10 +47,10 @@ const Footer = () => {
               </Link>
             </div>
 
-            {/* Social Links */}
+            {/* Social Links — replace with PHILOS destinations when available */}
             <div className="flex items-center gap-4">
-              <a
-                href="https://github.com/Jayant-1/AstroPixel"
+              {/* <a
+                href="https://github.com/PHILOS/PHILOS"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass-panel glass-panel-hover p-3 hover:scale-110 transition-all duration-300"
@@ -58,7 +58,7 @@ const Footer = () => {
                 <Github className="text-zinc-300 hover:text-white" size={20} />
               </a>
               <a
-                href="https://www.linkedin.com/in/jayant-potdar-880a461b8/"
+                href="https://linkedin.com/company/philos"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass-panel glass-panel-hover p-3 hover:scale-110 transition-all duration-300"
@@ -66,7 +66,7 @@ const Footer = () => {
                 <Linkedin className="text-zinc-300 hover:text-white" size={20} />
               </a>
               <a
-                href="http://jayant-1.vercel.app/"
+                href="https://philos.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass-panel glass-panel-hover p-3 hover:scale-110 transition-all duration-300"
@@ -74,11 +74,11 @@ const Footer = () => {
                 <Globe className="text-zinc-300 hover:text-white" size={20} />
               </a>
               <a
-                href="mailto:jayantpotdar2006@gmail.com"
+                href="mailto:contact@philos.app"
                 className="glass-panel glass-panel-hover p-3 hover:scale-110 transition-all duration-300"
               >
                 <Mail className="text-zinc-300 hover:text-white" size={20} />
-              </a>
+              </a> */}
             </div>
           </div>
 
@@ -88,7 +88,7 @@ const Footer = () => {
           {/* Copyright */}
           <div className="text-center">
             <p className="text-zinc-500 text-sm">
-              © {currentYear} AstroPixel. Built by Jayant Potdar
+              © {currentYear} PHILOS. Built by Jayant Potdar
             </p>
           </div>
         </div>

@@ -28,8 +28,8 @@ const AdminLoginPage = () => {
         return;
       }
 
-      localStorage.setItem("astropixel_token", response.data.access_token);
-      localStorage.setItem("astropixel_user", JSON.stringify(response.data.user));
+      localStorage.setItem("philos_token", response.data.access_token);
+      localStorage.setItem("philos_user", JSON.stringify(response.data.user));
       navigate("/admin", { replace: true });
     } catch (requestError) {
       setError(requestError.response?.data?.detail || "Unable to sign in.");

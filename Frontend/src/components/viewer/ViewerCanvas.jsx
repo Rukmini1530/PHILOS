@@ -130,7 +130,7 @@ const ViewerCanvas = ({
       getTileUrl: function (level, x, y) {
         // Use WebP format when possible (40% smaller than PNG/JPG)
         // Falls back to PNG if WebP not available via server fallback
-        const token = localStorage.getItem("astropixel_token");
+        const token = localStorage.getItem("philos_token");
         const version = dataset.updated_at
           ? new Date(dataset.updated_at).getTime()
           : dataset.created_at
@@ -469,7 +469,7 @@ const ViewerCanvas = ({
 
       tilesToPreload.forEach(([l, tx, ty]) => {
         if (tx >= 0 && ty >= 0) {
-          const token = localStorage.getItem("astropixel_token");
+          const token = localStorage.getItem("philos_token");
           const version = dataset.updated_at
             ? new Date(dataset.updated_at).getTime()
             : dataset.created_at

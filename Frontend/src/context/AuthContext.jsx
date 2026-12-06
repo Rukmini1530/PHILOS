@@ -17,8 +17,8 @@ export const useAuth = () => {
   return context;
 };
 
-const TOKEN_KEY = "astropixel_token";
-const USER_KEY = "astropixel_user";
+const TOKEN_KEY = "philos_token";
+const USER_KEY = "philos_user";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);

@@ -14,7 +14,7 @@ const About = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
-            <span className="gradient-text">About AstroPixel</span>
+            <span className="gradient-text">About PHILOS</span>
           </h2>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
             Built for astronomers, researchers, and space enthusiasts
@@ -56,7 +56,7 @@ const About = () => {
               The Project
             </h3>
             <p className="text-zinc-400">
-              AstroPixel is a hackathon project that enables seamless
+              PHILOS is a planetary imagery platform that enables seamless
               exploration of high-resolution space imagery with annotation
               capabilities.
             </p>
@@ -76,8 +76,8 @@ const About = () => {
               Open Source
             </h3>
             <p className="text-zinc-400">
-              AstroPixel is open source. Contribute, suggest features, or use it
-              for your own astronomical research projects.
+              PHILOS is open source. Contribute, suggest features, or use it
+              for your own planetary research projects.
             </p>
           </motion.div>
         </div>

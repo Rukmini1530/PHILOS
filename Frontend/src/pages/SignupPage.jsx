@@ -98,7 +98,7 @@ const SignupPage = () => {
           <div className="w-12 h-12 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center">
             <Telescope className="w-6 h-6 text-white" />
           </div>
-          <span className="text-2xl font-bold text-white">AstroPixel</span>
+          <span className="text-2xl font-bold text-white">PHILOS</span>
         </Link>
 
         <h2 className="text-center text-3xl font-bold text-white">

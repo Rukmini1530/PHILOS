@@ -30,7 +30,7 @@ const Navbar = () => {
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-pink-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                 <span className="text-white text-xl">✦</span>
               </div>
-              <span className="text-xl font-bold text-white">AstroPixel</span>
+              <span className="text-xl font-bold text-white">PHILOS</span>
             </Link>
 
             {/* Desktop Navigation */}

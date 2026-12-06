@@ -1,5 +1,5 @@
 """
-Database models for NASA Gigapixel Explorer
+Database models for PHILOS Planetary Imagery Platform
 """
 
 from sqlalchemy import (
